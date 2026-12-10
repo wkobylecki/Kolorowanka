@@ -1,9 +1,8 @@
 /* Service worker: gra działa też bez internetu po pierwszym otwarciu. */
 
-var CACHE = 'pikselowe-kolorowanki-v1';
+var CACHE = 'pikselowe-kolorowanki-v2';
 
 var ASSETS = [
-  './',
   './index.html',
   './styles.css',
   './levels.js',
