@@ -12,6 +12,8 @@
 <meta property="og:description" content="Kolorowanka pixel art po numerach. Wybierz kolor i dotykaj pól z tym numerem.">
 <meta property="og:type" content="website">
 <meta name="apple-mobile-web-app-title" content="Kolorowanki">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121016'/%3E%3Crect x='10' y='10' width='13' height='13' fill='%23ff8a5b'/%3E%3Crect x='25' y='10' width='13' height='13' fill='%23ffd166'/%3E%3Crect x='40' y='10' width='13' height='13' fill='%2374d3a4'/%3E%3Crect x='10' y='25' width='13' height='13' fill='%236f7ae0'/%3E%3Crect x='25' y='25' width='13' height='13' fill='%23f7f3ea'/%3E%3Crect x='40' y='25' width='13' height='13' fill='%23e1543f'/%3E%3Crect x='10' y='40' width='13' height='13' fill='%233d8f92'/%3E%3Crect x='25' y='40' width='13' height='13' fill='%239b7fe0'/%3E%3Crect x='40' y='40' width='13' height='13' fill='%23ff8a5b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -122,6 +124,8 @@
     <p class="import-note">Jedno zdjęcie = jeden obrazek pikselowy. Możesz wybrać wiele zdjęć naraz.</p>
     <div id="level-grid" class="level-grid"></div>
     <button id="btn-share" class="btn primary share-btn" type="button">Wyślij link do gry</button>
+    <button id="btn-install" class="btn install-btn" type="button" hidden>Zainstaluj na pulpicie</button>
+    <p id="install-note" class="install-note hidden" hidden></p>
     <p class="modal-note">Postęp zapisuje się w tej przeglądarce. Na telefonie: jeden palec przesuwa obrazek, dotknięcie maluje pole, dwa palce przybliżają. Przycisk ✋ zmienia to na malowanie przesunięciem.</p>
   </div>
 </div>
@@ -129,5 +133,6 @@
 <script src="levels.js"></script>
 <script src="photo.js"></script>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

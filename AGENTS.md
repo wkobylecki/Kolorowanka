@@ -32,6 +32,11 @@ HTML/CSS/JS w `public/`. Bez frameworka, bez builda, bez zależności z npm.
   `quantize`, definicje obrazków i ich palety.
 - `public/photo.js` — `window.PixelPhoto.toLevel(file, {size, colors, name, id})`:
   dekodowanie, przycięcie do kwadratu, paleta median cut, dithering.
+- `public/pwa.js` — rejestracja `sw.js` i obsługa przycisku „Zainstaluj na pulpicie”.
+- `public/sw.js` — cache aplikacji (`CACHE`). Po zmianie plików gry podnieś numer
+  w `CACHE`, inaczej użytkownicy dostaną starą wersję z pamięci.
+- `public/manifest.webmanifest` — nazwa, ikony, `display: standalone`.
+- `public/icons/` — ikony 192, 512, maskowalna 512 i Apple 180 (PNG).
 - `worker.js` + `site.json` — publikacja statycznej strony.
 
 ## Ważne szczegóły
@@ -55,7 +60,7 @@ HTML/CSS/JS w `public/`. Bez frameworka, bez builda, bez zależności z npm.
 
 ## Sprawdzanie zmian
 
-1. `node --check public/app.js && node --check public/levels.js && node --check public/photo.js`
+1. `node --check public/app.js && node --check public/levels.js && node --check public/photo.js && node --check public/pwa.js && node --check public/sw.js`
 2. `cd public && python3 -m http.server 5200 --bind 127.0.0.1`, potem otwórz
    <http://127.0.0.1:5200>. Nowy parametr `?v=` omija cache.
 3. Sprawdź duży obrazek (128×128) i import zdjęcia: liczba kolorów, czytelność numerów,

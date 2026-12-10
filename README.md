@@ -21,6 +21,8 @@ Publiczna wersja: <https://pikselowe-kolorowanki-0ruye4.freebuff.site>
 - **Cofanie, podpowiedź, czyszczenie obrazka** i pasek postępu z czasem.
 - **Zapis postępu** — po zamknięciu strony gra wraca do tego samego miejsca.
 - **Link do obrazka** — `?o=<id>` otwiera wybrany obrazek, np. `?o=cat`.
+- **Aplikacja na pulpit** — gra jest PWA, więc można ją zainstalować i uruchamiać
+  bez przeglądarki. Działa też bez internetu po pierwszym otwarciu.
 
 ## Sterowanie
 
@@ -35,6 +37,17 @@ Publiczna wersja: <https://pikselowe-kolorowanki-0ruye4.freebuff.site>
 | Komputer | `U`, `H`, strzałki | cofa, podpowiada, przesuwa widok |
 
 Tryb przycisku ✋ / ✏️ i wybór trudności zdjęć są zapamiętywane w przeglądarce.
+
+## Instalacja na pulpicie
+
+- **iPhone / iPad** (Safari): Udostępnij → „Dodaj do ekranu początkowego”.
+- **Android** (Chrome): menu ⋮ → „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.
+- **Mac** (Chrome/Edge): ikona instalacji w pasku adresu albo menu → „Zainstaluj”.
+  W Safari: Plik → „Dodaj do Docka”.
+- **Windows** (Chrome/Edge): ikona instalacji w pasku adresu.
+
+W grze jest też przycisk „Zainstaluj na pulpicie” w oknie wyboru obrazka (pokazuje się,
+gdy przeglądarka pozwala na instalację).
 
 ## Jak uruchomić lokalnie
 
@@ -66,6 +79,10 @@ public/            gra (statyczne pliki, to jest publikowana treść)
   app.js           logika gry, kamera, dotyk, zapis postępu, import zdjęć
   levels.js        generator wbudowanych obrazków
   photo.js         zdjęcie → obrazek pikselowy
+  manifest.webmanifest  dane aplikacji (nazwa, ikona, tryb pełnoekranowy)
+  sw.js            service worker: gra działa bez internetu
+  pwa.js           rejestracja service workera i przycisk instalacji
+  icons/           ikony aplikacji (192, 512, maskowalna, Apple 180)
 worker.js          prosty worker hostingu (podaje pliki z public/)
 site.json          konfiguracja publikacji
 ```
