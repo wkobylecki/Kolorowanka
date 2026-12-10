@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121016">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pikselowe kolorowanki</title>
+<meta name="description" content="Kolorowanka pixel art po numerach. Wybierz kolor i dotykaj pól z tym numerem. Działa na telefonie, iPadzie i komputerze.">
+<meta property="og:title" content="Pikselowe kolorowanki">
+<meta property="og:description" content="Kolorowanka pixel art po numerach. Wybierz kolor i dotykaj pól z tym numerem.">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-title" content="Kolorowanki">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121016'/%3E%3Crect x='10' y='10' width='13' height='13' fill='%23ff8a5b'/%3E%3Crect x='25' y='10' width='13' height='13' fill='%23ffd166'/%3E%3Crect x='40' y='10' width='13' height='13' fill='%2374d3a4'/%3E%3Crect x='10' y='25' width='13' height='13' fill='%236f7ae0'/%3E%3Crect x='25' y='25' width='13' height='13' fill='%23f7f3ea'/%3E%3Crect x='40' y='25' width='13' height='13' fill='%23e1543f'/%3E%3Crect x='10' y='40' width='13' height='13' fill='%233d8f92'/%3E%3Crect x='25' y='40' width='13' height='13' fill='%239b7fe0'/%3E%3Crect x='40' y='40' width='13' height='13' fill='%23ff8a5b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button id="btn-levels" class="icon-btn" type="button" aria-label="Wybierz obrazek" title="Obrazki">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="titles">
+      <h1 id="level-title">…</h1>
+      <div class="sub" id="level-sub">…</div>
+    </div>
+    <div class="head-actions">
+      <button id="btn-undo" class="icon-btn" type="button" aria-label="Cofnij" title="Cofnij (U)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 0 12h-1"/></svg>
+      </button>
+      <button id="btn-hint" class="icon-btn" type="button" aria-label="Podpowiedź" title="Podpowiedź (H)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1h6c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3Z"/></svg>
+      </button>
+      <button id="btn-reset" class="icon-btn" type="button" aria-label="Wyczyść obraz" title="Wyczyść obraz">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-row">
+    <div class="bar"><i id="bar-fill"></i></div>
+    <span id="progress-label">0%</span>
+  </div>
+
+  <main id="stage">
+    <canvas id="canvas"></canvas>
+    <div class="minimap" id="minimap" title="Podgląd całości — dotknij miejsca, żeby tam przejść">
+      <div class="mm-bar" id="mm-bar">
+        <button id="mm-grip" class="mm-grip" type="button" aria-label="Przeciągnij podgląd w inny róg" title="Przeciągnij podgląd w inny róg">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/><path d="M12 4l-2.6 2.6M12 4l2.6 2.6M12 20l-2.6-2.6M12 20l2.6-2.6M4 12l2.6-2.6M4 12l2.6 2.6M20 12l-2.6-2.6M20 12l-2.6 2.6"/></svg>
+        </button>
+        <button id="mm-hide" class="mm-toggle" type="button" aria-label="Schowaj podgląd" title="Schowaj podgląd">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg>
+        </button>
+      </div>
+      <canvas id="minimap-canvas"></canvas>
+    </div>
+    <button id="mm-show" class="icon-btn small mm-show" type="button" aria-label="Pokaż podgląd całości" title="Pokaż podgląd całości">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M9 6v12M15 6v12M3 12h18"/></svg>
+    </button>
+    <div class="zoomers">
+      <button id="btn-pan" class="icon-btn small pan-toggle" type="button" aria-label="Jeden palec przesuwa obrazek" title="Jeden palec przesuwa obrazek" hidden>✋</button>
+      <button id="btn-zoom-in" class="icon-btn small" type="button" aria-label="Przybliż">+</button>
+      <button id="btn-zoom-out" class="icon-btn small" type="button" aria-label="Oddal">−</button>
+      <button id="btn-fit" class="icon-btn small" type="button" aria-label="Cały obraz">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg>
+      </button>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="win" class="win hidden">
+      <div class="win-card">
+        <div class="win-emoji">🎨</div>
+        <h2>Obraz gotowy!</h2>
+        <p id="win-stats" class="win-stats"></p>
+        <div class="win-actions">
+          <button id="btn-next" class="btn primary" type="button">Następny obraz</button>
+          <button id="btn-again" class="btn" type="button">Od nowa</button>
+          <button id="btn-win-close" class="btn ghost" type="button">Zamknij</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="palette-wrap">
+    <div class="hint-text" id="hint-text">Wybierz kolor, potem dotknij pól z tym numerem</div>
+    <div class="palette" id="palette" aria-label="Paleta kolorów"></div>
+  </footer>
+</div>
+
+<div id="levels-modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Wybierz obrazek</h2>
+      <button id="close-modal" class="icon-btn" type="button" aria-label="Zamknij">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="import-row">
+      <button id="btn-add-photo" class="btn primary import-btn" type="button">+ Dodaj zdjęcie</button>
+      <input id="photo-input" class="file-input" type="file" accept="image/*" multiple>
+    </div>
+    <div class="import-opts">
+      <label class="opt" for="photo-colors">Kolory
+        <select id="photo-colors">
+          <option value="16">mniej (16)</option>
+          <option value="24">średnio (24)</option>
+          <option value="32" selected>więcej (32)</option>
+          <option value="40">najwięcej (40)</option>
+        </select>
+      </label>
+      <label class="opt" for="photo-size">Pole
+        <select id="photo-size">
+          <option value="64">mniejsze (64×64)</option>
+          <option value="80">średnie (80×80)</option>
+          <option value="96" selected>duże (96×96)</option>
+          <option value="128">największe (128×128)</option>
+        </select>
+      </label>
+    </div>
+    <p class="import-note">Jedno zdjęcie = jeden obrazek pikselowy. Możesz wybrać wiele zdjęć naraz.</p>
+    <div id="level-grid" class="level-grid"></div>
+    <button id="btn-share" class="btn primary share-btn" type="button">Wyślij link do gry</button>
+    <p class="modal-note">Postęp zapisuje się w tej przeglądarce. Na telefonie: jeden palec przesuwa obrazek, dotknięcie maluje pole, dwa palce przybliżają. Przycisk ✋ zmienia to na malowanie przesunięciem.</p>
+  </div>
+</div>
+
+<script src="levels.js"></script>
+<script src="photo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
